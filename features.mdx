@@ -1,0 +1,128 @@
+---
+title: Simplora Features
+description: Dive into the core capabilities of Simplora that proactively deliver guidance and internal knowledge during live discussions.
+---
+
+## Overview
+
+Simplora transforms your meetings by listening to conversations and proactively surfacing relevant answers, internal knowledge, and guidance. You stay focused on decisions without pausing to search documents or databases. Access these features instantly wherever you meet—Zoom, Teams, Google Meet—without downloads. Start free and scale as needed.
+
+## Key Features
+
+Explore Simplora's core capabilities through these highlighted features.
+
+<Columns cols={2}>
+  <Card title="Real-time Answer Surfacing" icon="zap" href="#real-time-answers">
+    Simplora detects questions in real time and pulls answers from your knowledge base.
+  </Card>
+  <Card title="Internal Knowledge Retrieval" icon="database" href="#knowledge-retrieval">
+    Seamlessly query your company's docs, wikis, and databases during discussions.
+  </Card>
+  <Card title="Decision Support in Meetings" icon="check-circle" href="#decision-support">
+    Get proactive suggestions to accelerate choices and avoid stalls.
+  </Card>
+  <Card title="Collaboration Enhancements" icon="users" href="#collaboration">
+    Share insights instantly with all participants for better team alignment.
+  </Card>
+</Columns>
+
+## Real-time Answer Surfacing
+
+Simplora analyzes live speech, identifies questions like "What's our Q3 sales target?", and displays answers in a non-intrusive sidebar. You configure sources once, and it handles the rest.
+
+<Callout kind="tip">
+  Enable this in your dashboard at `https://dashboard.example.com/settings` to start surfacing answers immediately.
+</Callout>
+
+### How It Works
+
+```mermaid
+sequenceDiagram
+    You->>Simplora: Ask question in meeting
+    Simplora->>Knowledge Base: Query context
+    Knowledge Base->>Simplora: Relevant data
+    Simplora->>You: Display answer in sidebar
+```
+
+<Tabs>
+  <Tab title="Zoom" icon="video">
+    Join any Zoom call. Simplora auto-activates and listens.
+  </Tab>
+  <Tab title="Teams" icon="message-circle">
+    Works in Microsoft Teams channels and meetings.
+  </Tab>
+  <Tab title="Google Meet" icon="google">
+    Seamless integration for Google Workspace users.
+  </Tab>
+</Tabs>
+
+## Internal Knowledge Retrieval
+
+Pull from Slack threads, Google Drive, Notion pages, or custom databases. Simplora indexes your content securely and retrieves context-aware results.
+
+<Steps>
+  <Step title="Connect Sources" icon="link">
+    In dashboard, add sources via OAuth.
+
+````javascript
+// Example API integration for custom DB
+const response = await fetch('https://api.example.com/v1/knowledge/connect', {
+  method: 'POST',
+  headers: { 'Authorization': 'Bearer YOUR_API_KEY' },
+  body: JSON.stringify({ source: 'postgres://user:pass@localhost/db' })
+});
+````
+
+  </Step>
+  <Step title="Test Retrieval" icon="search">
+    Run a test query: "Latest sales playbook".
+  </Step>
+  <Step title="Go Live" icon="play">
+    Activate in meetings. Results appear automatically.
+  </Step>
+</Steps>
+
+## Decision Support in Meetings
+
+When discussions stall, Simplora suggests options like "Based on policy X, approve Y" or "Similar decision in project Z succeeded with approach A".
+
+<CodeGroup tabs="JavaScript,Python">
+```javascript
+// Webhook for custom decision logic
+app.post('/webhook/simplora', (req, res) => {
+  const { context, decision } = req.body;
+  // Process and respond
+  res.json({ suggestion: 'Recommend option A' });
+});
+```
+```python
+# Python Flask webhook
+from flask import Flask, request, jsonify
+app = Flask(__name__)
+
+@app.route('/webhook/simplora', methods=['POST'])
+def webhook():
+    data = request.json
+    return jsonify({'suggestion': 'Recommend option A'})
+```
+</CodeGroup>
+
+## Collaboration Enhancements
+
+Share surfaced insights with a click. All participants see the same guidance, fostering alignment. Export sessions to shared docs.
+
+<Expandable title="Advanced Sharing Options" default-open="false">
+
+- Pin insights to meeting notes
+- @mention teammates for follow-up
+- Integrate with Slack for post-meeting summaries
+
+<ParamField path="share" param-type="boolean" required="false">
+  Enable collaborative viewing.
+</ParamField>
+
+</Expandable>
+
+<Callout kind="success">
+  Ready to try? Head to [Quickstart](/quickstart) for setup in under 5 minutes.
+</Callout>

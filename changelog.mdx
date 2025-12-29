@@ -1,0 +1,94 @@
+---
+title: Changelog
+description: Stay updated with the latest releases, features, and improvements in Simplora.
+---
+
+## Recent Releases
+
+Simplora releases updates frequently to enhance your meeting intelligence experience. You receive proactive insights during conversations without interrupting your workflow. Review the highlights below to see what's new.
+
+<Callout kind="info">
+  Enable notifications in your account settings to get alerts for new releases and features.
+</Callout>
+
+<Update label="2024-10-15" description="v1.3.0" tags={["feature", "improvement"]}>
+## New Features
+
+- Added real-time knowledge graph visualization during meetings, surfacing connected internal docs as interactive nodes.
+- Introduced custom AI prompts for tailored insights, letting you define question patterns specific to your team's needs.
+
+## Improvements
+
+- Enhanced transcription accuracy by `>20%` for multi-speaker scenarios with overlapping dialogue.
+- Optimized mobile performance, reducing latency by `50ms` on iOS and Android devices.
+
+## Bug Fixes
+
+- Fixed intermittent sync issues with Google Meet and Zoom integrations.
+- Resolved crash when processing meetings longer than 2 hours.
+</Update>
+
+<Update label="2024-09-20" description="v1.2.0" tags={["feature", "bugfix"]}>
+## New Features
+
+- Launched free tier with unlimited meetings up to 30 minutes, no credit card required.
+- Integrated Slack notifications for post-meeting summaries and action items.
+
+## Improvements
+
+- Streamlined onboarding with one-click Google/Zoom auth.
+
+## Bug Fixes
+
+- Corrected false positives in action item detection during casual chit-chat.
+- Patched API rate limiting that blocked high-volume teams.
+</Update>
+
+<Update label="2024-08-10" description="v1.1.0" tags={["feature", "breaking"]}>
+## New Features
+
+- Conversation-activated search now pulls from your Confluence and Notion workspaces seamlessly.
+- Added export to PDF/CSV for meeting insights and decisions.
+
+## Breaking Changes
+
+- Updated webhook payload format; migrate using the new schema at `https://docs.example.com/webhooks`.
+
+## Bug Fixes
+
+- Fixed UI glitch where insights panel overlapped video feed in landscape mode.
+</Update>
+
+## Planned Updates
+
+<Expandable title="Upcoming in v1.4.0 and Beyond" default-open="false">
+You can expect these enhancements soon:
+
+- Microsoft Teams native integration.
+- Advanced analytics dashboard with team-wide insight trends.
+- Voice command support for on-demand queries during calls.
+
+<Callout kind="tip">
+Submit feature requests via the feedback form in your dashboard.
+</Callout>
+</Expandable>
+
+## Quick Links
+
+<Columns cols={3}>
+  <Card title="Get Started" icon="rocket" href="/quickstart">
+    Set up Simplora in under 5 minutes.
+  </Card>
+  <Card title="Integrations" icon="plug" href="/introduction">
+    Connect to your favorite meeting platforms.
+  </Card>
+  <Card title="API Reference" icon="code" href="/authentication">
+    Build custom workflows with our API.
+  </Card>
+</Columns>
+
+| Version | Date       | Key Changes                  |
+|---------|------------|------------------------------|
+| v1.3.0  | 2024-10-15 | Knowledge graphs, prompts    |
+| v1.2.0  | 2024-09-20 | Free tier, Slack alerts      |
+| v1.1.0  | 2024-08-10 | Docs integration, exports    |
